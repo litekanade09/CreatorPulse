@@ -1,0 +1,48 @@
+1. CREATE DATABASE creatorpulse;
+
+CREATE USER creatorpulse_user
+WITH ENCRYPTED PASSWORD 'creatordotcom';
+
+GRANT ALL PRIVILEGES ON DATABASE creatorpulse TO creatorpulse_user;
+
+
+\c creatorpulse
+
+2. GRANT ALL ON SCHEMA public TO creatorpulse_user;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT ALL ON TABLES TO creatorpulse_user;
+
+
+psql -U creatorpulse_user -d creatorpulse
+
+
+3. Created datapipeline.py
+
+4. Connected the database with the python script
+
+5. Updated the dataipeline.py for API fetching database
+
+6. Connected the api with datapipeline.py and updated the database table with the help of bearer_token
+
+7. adding one more table of client_accounts
+CREATE TABLE client_accounts (
+    client_id VARCHAR(255) PRIMARY KEY, -- Unique ID for the client (e.g., UUID or simple name)
+    platform VARCHAR(50) NOT NULL,
+    platform_handle VARCHAR(255) NOT NULL, -- The social media username (e.g., 'TwitterDev')
+    access_token TEXT NOT NULL, -- The secure OAuth/Bearer token needed to fetch data
+    is_active BOOLEAN DEFAULT TRUE,
+    last_fetched TIMESTAMP WITH TIME ZONE
+);
+
+INSERT INTO client_accounts (client_id, platform, platform_handle, access_token)
+VALUES ('DEMO_ACCOUNT_123', 'twitter', 'sachin_rt', 'AAAAAAAAAAAAAAAAAAAAAHaq6AEAAAAARKRoOO4SD0mZmd7wPwP7XSFs0xI%3DYEoZlx7MAvaWc1cCRcv2xy2pKIqZ9Kg16sqrAHub53zrEPkBO8');
+
+
+7. Maked the instrgarm api worked
+
+8. Now for youtube
+    INSERT INTO client_accounts (client_id, platform, platform_handle, access_token)
+    VALUES ('USER_001', 'youtube', 'UCYMb1TKTdyp74EOqAKB2Eww', 'AIzaSyCoAc-RTwxLG6U1rmF_sSTEWB-gGRDWKCE');
+
+
