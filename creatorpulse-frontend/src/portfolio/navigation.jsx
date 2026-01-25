@@ -1,4 +1,4 @@
-function Navigation({ currentPage = 'portfolio', onNavigate = () => {} }) {
+function Navigation({ currentPage = 'portfolio', onNavigate = () => {}, user = null, onLogout = () => {} }) {
   const navItemClass = (page) =>
     `text-md font-medium cursor-pointer hover:text-black ${currentPage === page ? 'text-black' : 'text-gray-700'}`
 
@@ -26,8 +26,30 @@ function Navigation({ currentPage = 'portfolio', onNavigate = () => {} }) {
             Work
           </button>
         </div>
-        <div className="font-bold text-xl tracking-tight">
-          UserName
+        <div className="flex items-center gap-4">
+          {user ? (
+            <>
+              <div className="font-bold text-xl tracking-tight">
+                {user.email}
+              </div>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="rounded-full border-2 border-black bg-[#FCFFD9] px-4 py-2 font-semibold text-black hover:bg-white"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" className={navItemClass('login')} onClick={() => onNavigate('login')}>
+                Login
+              </button>
+              <button type="button" className={navItemClass('register')} onClick={() => onNavigate('register')}>
+                Register
+              </button>
+            </>
+          )}
         </div>
       </div>
     </nav>
